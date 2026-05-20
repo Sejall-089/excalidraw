@@ -1,0 +1,37 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                Int @default(autoincrement()) @id
+  password          String
+  email             String @unique
+  name              String
+  profilePhoto      String?
+  rooms             Room[]
+  chats             chat[]
+}
+
+model Room {
+  id                Int @default(autoincrement()) @id
+  slug              String @unique
+  adminId           Int
+  admin             User @relation(fields: [adminId], references: [id])
+  chats             chat[]
+}
+
+model chat {
+  id                Int @default(autoincrement()) @id
+  message           String
+  userId            Int
+  roomId            Int
+  user              User @relation(fields: [userId], references: [id])
+  room              Room @relation(fields: [roomId], references: [id])
+  createdAt         DateTime @default(now())
+}
